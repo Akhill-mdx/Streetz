@@ -25,7 +25,6 @@ public class TrajectoryLineController : MonoBehaviour
     public bool isTrajectoryLineVisible; // Visibility of the trajectory line object
     public bool isTrajectoryLineMovementLocked; // Lock state of the trajectory line object
     public bool isTrajectoryLineLengthLocked; // Lock state of the length of the trajectory line object
-    private bool isBallMoving; // Movement state of the ball object
 
 
 
@@ -37,7 +36,6 @@ public class TrajectoryLineController : MonoBehaviour
         isTrajectoryLineVisible = false;
         isTrajectoryLineMovementLocked = true;
         isTrajectoryLineLengthLocked = true;
-        isBallMoving = false;
     }
 
     void Update()

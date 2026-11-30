@@ -13,8 +13,7 @@ public class BallShooting : MonoBehaviour
 
     void Start() 
     {
-        
-        
+
 
     }
 
