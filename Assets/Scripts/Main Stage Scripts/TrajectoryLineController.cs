@@ -16,12 +16,16 @@ public class TrajectoryLineController : MonoBehaviour
 
     private Vector3 trajectoryLinePosition; // Position of the trajectory line object
     private Vector3 trajectoryLineDirection; // Direction of the trajectory line object
+    public float lineLength;
+    public Vector3 lineDirection;
+
     private Vector3 ballPosition; // Position of the ball object
     private Vector3 mouseStartPosition; // Position of the mouse when the left mouse button is pressed
     private Vector3 trajectoryLineStartScale; // Scale of the trajectory line object when the left mouse button is pressed
-    private bool isTrajectoryLineVisible; // Visibility of the trajectory line object
+    public bool isTrajectoryLineVisible; // Visibility of the trajectory line object
     public bool isTrajectoryLineMovementLocked; // Lock state of the trajectory line object
-    private bool isTrajectoryLineLengthLocked; // Lock state of the length of the trajectory line object
+    public bool isTrajectoryLineLengthLocked; // Lock state of the length of the trajectory line object
+    private bool isBallMoving; // Movement state of the ball object
 
 
 
@@ -33,6 +37,7 @@ public class TrajectoryLineController : MonoBehaviour
         isTrajectoryLineVisible = false;
         isTrajectoryLineMovementLocked = true;
         isTrajectoryLineLengthLocked = true;
+        isBallMoving = false;
     }
 
     void Update()
@@ -87,6 +92,7 @@ public class TrajectoryLineController : MonoBehaviour
 
         }
 
+
         if (!isTrajectoryLineLengthLocked)
         {
             Vector3 mousePositionDifference = Input.mousePosition - mouseStartPosition; // Calculate the difference between the current mouse position and the start position
@@ -95,6 +101,8 @@ public class TrajectoryLineController : MonoBehaviour
             if (newScale < 15f && newScale > 1f)
             {
                 trajectoryLineObject.gameObject.transform.localScale = new Vector3(trajectoryLineStartScale.x, trajectoryLineStartScale.y, newScale); // Adjust the length of the trajectory line based on mouse movement
+                lineLength = newScale;
+
             }
 
                  
@@ -106,7 +114,7 @@ public class TrajectoryLineController : MonoBehaviour
             //if start position is 5 and current position is 0, the scale should decrease by 5 because the difference is -5
         }
 
-
+        lineDirection = trajectoryLineObject.transform.forward;
     }
     private void SetTrajectoryLineVisibility(bool isVisible)
     {
