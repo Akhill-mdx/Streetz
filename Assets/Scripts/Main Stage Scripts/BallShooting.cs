@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,6 +11,7 @@ public class BallShooting : MonoBehaviour
     public float speed = 1.0f;
     private Rigidbody Rigidbody;
     private GameObject ballInstance;
+    public BallPhysics ballPhysics;
 
     void Start() 
     {
@@ -24,17 +26,19 @@ public class BallShooting : MonoBehaviour
             Debug.Log("Space has been pressed;");
             Debug.Log("Direction: " + trajectoryLineController.lineDirection);
 
-            if (trajectoryLineController.isTrajectoryLineMovementLocked && trajectoryLineController.isTrajectoryLineLengthLocked && trajectoryLineController.isTrajectoryLineVisible) 
+            if (trajectoryLineController.isTrajectoryLineMovementLocked && trajectoryLineController.isTrajectoryLineLengthLocked && trajectoryLineController.isTrajectoryLineVisible)
             {
 
                 ballInstance = Instantiate(ballObject, transform.position, Quaternion.identity);
                 Rigidbody rigidbody = ballInstance.GetComponent<Rigidbody>();
 
                 rigidbody.AddRelativeForce(trajectoryLineController.lineDirection * trajectoryLineController.lineLength * throwForce, ForceMode.Impulse);
-                trajectoryLineController.isTrajectoryLineMovementLocked = false; 
+                trajectoryLineController.isTrajectoryLineMovementLocked = false;
                 trajectoryLineController.isTrajectoryLineLengthLocked = false;
                 trajectoryLineController.isTrajectoryLineVisible = false;
             }
+
         }
     }
+
 }

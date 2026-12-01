@@ -831,6 +831,7 @@ MonoBehaviour:
   ballObject: {fileID: 1517759251091086455, guid: 4b76e3812e2c7dd4382a7c1a167d3e2c, type: 3}
   throwForce: 5
   speed: 1
+  ballPhysics: {fileID: 0}
 --- !u!1 &1167163956
 GameObject:
   m_ObjectHideFlags: 0
