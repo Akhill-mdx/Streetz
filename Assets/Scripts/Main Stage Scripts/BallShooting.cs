@@ -12,6 +12,7 @@ public class BallShooting : MonoBehaviour
     private Rigidbody Rigidbody;
     private GameObject ballInstance;
     public BallPhysics ballPhysics;
+    public BallScoreManager ballScoreManager;
 
     void Start() 
     {
@@ -38,6 +39,10 @@ public class BallShooting : MonoBehaviour
                 trajectoryLineController.isTrajectoryLineVisible = false;
             }
 
+        }
+        if (ballScoreManager != null)
+        {
+            ballScoreManager.AddShot();
         }
     }
 
