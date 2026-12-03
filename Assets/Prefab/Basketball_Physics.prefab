@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7215711364237429635}
   - component: {fileID: 3220882585844025778}
   - component: {fileID: 7421422765290192096}
-  - component: {fileID: 6450152676483625041}
+  - component: {fileID: -190891594445949557}
   m_Layer: 0
   m_Name: Basketball_Physics
   m_TagString: Untagged
@@ -141,7 +141,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &6450152676483625041
+--- !u!114 &-190891594445949557
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -154,5 +154,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallPhysics
   damping: 1
-  Bounces: 2
-  ballObject: {fileID: 1517759251091086455}
+  MaxBounces: 2
+  lifeTime: 10

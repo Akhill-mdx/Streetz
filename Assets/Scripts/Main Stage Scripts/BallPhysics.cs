@@ -4,31 +4,40 @@ public class BallPhysics : MonoBehaviour
 {
 
     public float damping = 1.0f;
-    public int Bounces;
-    public GameObject ballObject;
-    public BallShooting ballShooting;
 
-    private Rigidbody rb;
+    public int MaxBounces = 2;
+
+    public float lifeTime = 5f;
+
+    private Rigidbody currentBody;
+
     private int BounceCount = 0;
+
+    private float timeToDie;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        rb = GetComponent<Rigidbody>(); 
+        currentBody = GetComponent<Rigidbody>();
+        timeToDie = Time.time + lifeTime;
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+     public void Update()
     {
-        if (BounceCount > Bounces)
+        if (BounceCount >= MaxBounces)
         {
-            rb.linearVelocity = Vector3.zero;
-            
+            currentBody.linearVelocity = Vector3.zero; 
         }
 
-        if(rb.linearVelocity == Vector3.zero)
+        if(currentBody.linearVelocity == Vector3.zero)
         {
-            //signal to the controller to swap the ball out with the controll ball      
+       
             Debug.Log("Stopped");
+        }
+
+        if(timeToDie < Time.time)
+        {
+            Destroy(gameObject);
         }
     }
 
