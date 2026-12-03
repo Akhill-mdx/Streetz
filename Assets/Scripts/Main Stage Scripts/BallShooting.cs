@@ -53,7 +53,7 @@ public class BallShooting : MonoBehaviour
         if (currentBall == null)
             return;
 
-        if (Keyboard.current.fKey.wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.F))
         {
             if (Mathf.Abs(currentBallRigidBody.linearVelocity.x) < 0.5f && 
                 Mathf.Abs(currentBallRigidBody.linearVelocity.y) < 0.5f && 

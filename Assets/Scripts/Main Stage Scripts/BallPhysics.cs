@@ -27,12 +27,7 @@ public class BallPhysics : MonoBehaviour
         if (BounceCount >= MaxBounces)
         {
             currentBody.linearVelocity = Vector3.zero; 
-        }
-
-        if(currentBody.linearVelocity == Vector3.zero)
-        {
-       
-            Debug.Log("Stopped");
+            Debug.Log("Shot finished.");
         }
 
         if(timeToDie < Time.time)
