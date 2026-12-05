@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -38,15 +39,19 @@ public class BallShooting : MonoBehaviour
                 trajectoryLineController.isTrajectoryLineMovementLocked = false;
                 trajectoryLineController.isTrajectoryLineLengthLocked = false;
                 trajectoryLineController.isTrajectoryLineVisible = false;
+
+                if (ballScoreManager != null)
+                {
+                    ballScoreManager.AddShot();
+                }
             }
-            TeleportToBall();
+
+
+
 
         }
-        if (ballScoreManager == null)
-        {
-            ballScoreManager.AddShot();
-        }
-    }
+        TeleportToBall();
+    } 
 
     private void TeleportToBall()
     {
@@ -55,20 +60,28 @@ public class BallShooting : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.F))
         {
+            Debug.Log("F Pressed! Ball velocity: " + currentBallRigidBody.linearVelocity);
             if (Mathf.Abs(currentBallRigidBody.linearVelocity.x) < 0.5f && 
                 Mathf.Abs(currentBallRigidBody.linearVelocity.y) < 0.5f && 
                 Mathf.Abs(currentBallRigidBody.linearVelocity.z) < 0.5f)
             {
                 transform.position = currentBall.transform.position + LandingOffSet;
+                Debug.Log("Teleported to ball position: " + transform.position);
 
                 Destroy(currentBall);
+                currentBall = null;
 
             }
+            else
+            {
+                Debug.Log("Cannot teleport: Ball is still moving too fast!");
+            }
 
-              
+
         }
 
     }
+
 
 
 }

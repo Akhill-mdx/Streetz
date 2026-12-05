@@ -120,3 +120,4 @@ public class TrajectoryLineController : MonoBehaviour
         trajectoryLineEndObject.GetComponent<Renderer>().enabled = isVisible;
     }
 }
+

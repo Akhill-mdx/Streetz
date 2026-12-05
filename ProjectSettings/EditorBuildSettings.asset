@@ -15,17 +15,26 @@ EditorBuildSettings:
     path: Assets/Scenes/Level 1 Final Stage.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/Level 2 Main Stage.unity
-    guid: 88e9e4e88174cd3448e0382604180635
+    path: Assets/Scenes/End Level UI 1.unity
+    guid: ee681edec0639bd438b6531d2134830c
+  - enabled: 1
+    path: Assets/Scenes/Level 2 Main Level.unity
+    guid: fba82f3c957502b4ca6c51cf454d0ad1
   - enabled: 1
     path: Assets/Scenes/Level 2 Final Stage.unity
-    guid: 5739da20e81f9c14a8a46b7b160e8847
+    guid: 27cfff7532bd19e44872b3c72dfd4a61
   - enabled: 1
-    path: Assets/Scenes/Level 3 Main Stage.unity
-    guid: 890c6284a5c306c4bac55fcdeabaa603
+    path: Assets/Scenes/End Level UI 2.unity
+    guid: b2336045bb0ee554dabda0f031a5c3c6
+  - enabled: 1
+    path: Assets/Scenes/Level 3 Main Level.unity
+    guid: 7d5395429ba718f4fae2289c8253d25b
   - enabled: 1
     path: Assets/Scenes/Level 3 Final Stage.unity
-    guid: b8ca6934e66d39149ad617a782859d6f
+    guid: 78650496c224b0847b99ae86d99e24c8
+  - enabled: 1
+    path: Assets/Scenes/Finish Scene.unity
+    guid: 548925f1388a5064da803b59d504fc2d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
